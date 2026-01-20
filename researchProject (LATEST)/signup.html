@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up</title>
+    <style>
+        * { box-sizing: border-box; }
+        
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            text-align: center;
+            margin: 0 0 30px 0;
+            color: #333;
+            font-size: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 6px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        input.error {
+            border-color: #e74c3c;
+        }
+
+        .strength-meter {
+            height: 4px;
+            background: #eee;
+            border-radius: 2px;
+            margin-top: 6px;
+            overflow: hidden;
+        }
+
+        .strength-bar {
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s, background-color 0.3s;
+        }
+
+        .strength-bar.weak { background-color: #e74c3c; width: 33%; }
+        .strength-bar.fair { background-color: #f39c12; width: 66%; }
+        .strength-bar.strong { background-color: #27ae60; width: 100%; }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .login-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .login-link a:hover {
+            color: #764ba2;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Create Account</h1>
+
+        <form id="signupForm" onsubmit="signUp(event)" novalidate>
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input 
+                    type="text" 
+                    id="username" 
+                    placeholder="Choose a username (3-20 characters)" 
+                    required
+                    minlength="3"
+                    maxlength="20"
+                    aria-required="true"
+                    aria-describedby="usernameError">
+                <div class="error-message" id="usernameError" role="alert" aria-live="polite"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    placeholder="your@email.com" 
+                    required
+                    aria-required="true"
+                    aria-describedby="emailError">
+                <div class="error-message" id="emailError" role="alert" aria-live="polite"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input 
+                    type="password" 
+                    id="password" 
+                    placeholder="At least 8 characters" 
+                    required
+                    minlength="8"
+                    aria-required="true"
+                    aria-describedby="passwordError passwordRequirements">
+                <div class="strength-meter">
+                    <div class="strength-bar" id="strengthBar"></div>
+                </div>
+                <div id="passwordRequirements" style="font-size: 12px; color: #666; margin-top: 5px;">
+                    Password must be at least 8 characters
+                </div>
+                <div class="error-message" id="passwordError" role="alert" aria-live="polite"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input 
+                    type="password" 
+                    id="confirmPassword" 
+                    placeholder="Re-enter your password" 
+                    required
+                    aria-required="true"
+                    aria-describedby="confirmError">
+                <div class="error-message" id="confirmError" role="alert" aria-live="polite"></div>
+            </div>
+
+            <button type="submit" aria-label="Submit signup form">Sign Up</button>
+        </form>
+
+        <div class="login-link">
+            Already have an account? <a href="login.html#login">Login</a>
+        </div>
+    </div>
+
+<script>
+/**
+ * Signup form validation and account creation
+ */
+
+const passwordInput = document.getElementById('password');
+const strengthBar = document.getElementById('strengthBar');
+
+// Real-time password strength indicator
+passwordInput.addEventListener('input', function() {
+    const strength = getPasswordStrength(this.value);
+    updateStrengthBar(strength);
+});
+
+/**
+ * Calculate password strength based on various criteria
+ * @param {string} password - The password to evaluate
+ * @returns {string} - 'weak', 'fair', or 'strong'
+ */
+function getPasswordStrength(password) {
+    let strength = 0;
+    if (password.length >= 8) strength++;
+    if (password.length >= 12) strength++;
+    if (/[a-z]/.test(password) && /[A-Z]/.test(password)) strength++;
+    if (/\d/.test(password)) strength++;
+    if (/[^a-zA-Z\d]/.test(password)) strength++;
+    
+    if (strength <= 1) return 'weak';
+    if (strength <= 3) return 'fair';
+    return 'strong';
+}
+
+/**
+ * Update the visual strength indicator bar
+ * @param {string} strength - The strength level
+ */
+function updateStrengthBar(strength) {
+    strengthBar.className = 'strength-bar ' + strength;
+}
+
+/**
+ * Clear all error messages and styling
+ */
+function clearErrors() {
+    document.querySelectorAll('.error-message').forEach(el => {
+        el.classList.remove('show');
+        el.textContent = '';
+    });
+    document.querySelectorAll('input').forEach(el => el.classList.remove('error'));
+}
+
+/**
+ * Display error message for a specific field
+ * @param {string} fieldId - The field ID
+ * @param {string} message - The error message
+ */
+function showError(fieldId, message) {
+    const errorEl = document.getElementById(fieldId + 'Error');
+    if (errorEl) {
+        errorEl.textContent = message;
+        errorEl.classList.add('show');
+    }
+    const inputEl = document.getElementById(fieldId);
+    if (inputEl) {
+        inputEl.classList.add('error');
+        inputEl.focus();
+    }
+}
+
+/**
+ * Validate email format
+ * @param {string} email - Email to validate
+ * @returns {boolean} - True if valid
+ */
+function isValidEmail(email) {
+    return /^\S+@\S+\.\S+$/.test(email);
+}
+
+/**
+ * Handle signup form submission
+ * @param {Event} event - Form submission event
+ */
+function signUp(event) {
+    event.preventDefault();
+    clearErrors();
+    
+    const username = document.getElementById("username").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    let isValid = true;
+
+    // Username validation
+    if (!username) {
+        showError('username', 'Username is required');
+        isValid = false;
+    } else if (username.length < 3) {
+        showError('username', 'Username must be at least 3 characters');
+        isValid = false;
+    } else if (username.length > 20) {
+        showError('username', 'Username must be at most 20 characters');
+        isValid = false;
+    }
+
+    // Email validation
+    if (!email) {
+        showError('email', 'Email is required');
+        isValid = false;
+    } else if (!isValidEmail(email)) {
+        showError('email', 'Please enter a valid email address');
+        isValid = false;
+    }
+
+    // Password validation
+    if (!password) {
+        showError('password', 'Password is required');
+        isValid = false;
+    } else if (password.length < 8) {
+        showError('password', 'Password must be at least 8 characters');
+        isValid = false;
+    }
+
+    // Password confirmation
+    if (!confirmPassword) {
+        showError('confirm', 'Please confirm your password');
+        isValid = false;
+    } else if (password !== confirmPassword) {
+        showError('confirm', 'Passwords do not match');
+        isValid = false;
+    }
+
+    if (!isValid) return;
+
+    try {
+        // Save new account with metadata
+        localStorage.setItem('userSignup', JSON.stringify({
+            username: username,
+            email: email,
+            password: password,  // Note: In production, use proper password hashing
+            role: 'student',
+            createdAt: new Date().toISOString()
+        }));
+
+        // Clear any previous session data
+        localStorage.removeItem('studentEnrolledSection');
+        localStorage.removeItem('loggedInUser');
+
+        // Redirect to role selection
+        window.location.href = "role.html";
+    } catch (error) {
+        console.error('Signup error:', error);
+        showError('username', 'An error occurred during signup. Please try again.');
+    }
+}
+</script>
+
+</body>
+</html>

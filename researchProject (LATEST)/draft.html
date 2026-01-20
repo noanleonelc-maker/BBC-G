@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paper Draft</title>
+    <link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            color: #212529;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 90vh;
+        }
+
+        .header {
+            background: #007bff;
+            padding: 20px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-back {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid white;
+        }
+
+        .btn-back:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .content-section {
+            padding: 30px;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .draft-info {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #007bff;
+        }
+
+        .draft-info strong {
+            color: #004085;
+        }
+
+        .draft-content {
+            background: white;
+            padding: 30px;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            min-height: 400px;
+            line-height: 1.6;
+        }
+
+        .paper-content {
+            font-family: "Times New Roman", serif;
+            font-size: 12pt;
+            line-height: 1.5;
+            margin-bottom: 40px;
+        }
+
+        .paper-content h1 {
+            font-size: 20pt;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .paper-content h2 {
+            font-size: 16pt;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .paper-content h3 {
+            font-size: 14pt;
+            margin-top: 15px;
+            margin-bottom: 8px;
+        }
+
+        .paper-content p {
+            margin: 0 0 10px 0;
+            text-align: justify;
+        }
+
+        .chapter-section {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        .chapter-section:last-child {
+            border-bottom: none;
+        }
+
+        .chapter-header {
+            background: #f8f9fa;
+            padding: 15px;
+            border-left: 4px solid #007bff;
+            margin-bottom: 15px;
+            border-radius: 4px;
+        }
+
+        .chapter-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #007bff;
+            margin: 0;
+        }
+
+        .part-item {
+            margin-left: 20px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f0f3ff;
+            border-left: 3px solid #667eea;
+            border-radius: 4px;
+        }
+
+        .part-name {
+            font-weight: 600;
+            color: #495057;
+            margin: 0 0 8px 0;
+            font-size: 14px;
+        }
+
+        .part-content {
+            color: #666;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .part-heading {
+            font-size: 16pt;
+            font-weight: 700;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            color: #1a1a1a;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 8px;
+        }
+
+        .part-placeholder {
+            color: #999;
+            font-style: italic;
+            margin: 10px 0;
+            padding: 10px 0;
+        }
+
+        .part-content-area {
+            color: #333;
+            font-size: 12pt;
+            line-height: 2;
+            margin: 12px 0 20px 0;
+            padding: 10px 0;
+        }
+
+        .part-content-area p {
+            margin: 0 0 10px 0;
+            text-align: justify;
+            line-height: 2;
+        }
+
+        .reference-line {
+            margin-bottom: 12px;
+            padding-left: 20px;
+            text-indent: -20px;
+            line-height: 1.5;
+        }
+
+        .footer {
+            padding: 20px 30px;
+            background: #f8f9fa;
+            border-top: 1px solid #dee2e6;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #218838;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6c757d;
+        }
+
+        .empty-state-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .empty-state h2 {
+            margin: 0 0 10px 0;
+            color: #495057;
+        }
+
+        .empty-state p {
+            margin: 0;
+            color: #6c757d;
+        }
+
+        .references-section {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid #dee2e6;
+        }
+
+        .references-section h3 {
+            margin-top: 0;
+            color: #007bff;
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .reference-item {
+            margin-bottom: 15px;
+            padding: 12px;
+            background: #f8f9fa;
+            border-left: 4px solid #007bff;
+            border-radius: 4px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+
+            .header-buttons {
+                width: 100%;
+                flex-wrap: wrap;
+            }
+
+            .content-section {
+                padding: 20px;
+            }
+
+            .draft-content {
+                padding: 20px;
+            }
+
+            .footer {
+                flex-direction: column;
+            }
+
+            .btn {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📄 Paper Draft</h1>
+            <div class="header-buttons">
+                <button class="btn btn-back" onclick="goBack()">← Back</button>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <div class="draft-info">
+                <strong>📝 Your Paper Draft</strong> - Review your research paper and references below.
+            </div>
+
+            <div id="draftContainer">
+                <div class="empty-state">
+                    <div class="empty-state-icon">📋</div>
+                    <h2>No Paper Found</h2>
+                    <p>Please create your paper in the Research Paper Editor first.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <button class="btn btn-secondary" onclick="goBack()">← Back to Editor</button>
+            <button class="btn btn-primary" onclick="continueToDashboard()">Go to Dashboard →</button>
+        </div>
+    </div>
+
+    <script>
+        // Chapter structure definition with proper ordering
+        const chapterStructure = {
+            '1': [
+                'Background of the Study',
+                'Statement of the Problem',
+                'Conceptual Framework',
+                'Theoretical Framework',
+                'Significance of the Study',
+                'Scope and Delimitation of the Study',
+                'Definition of Terms'
+            ],
+            '2': [
+                'Review of Related Literature',
+                'Review of Related Studies'
+            ],
+            '3': [
+                'Research Design',
+                'Locale of the Study',
+                'Research Instrument',
+                'Data Gathering Procedures',
+                'Method of Data Analysis'
+            ],
+            '4': [
+                'Presentation of Key Findings'
+            ],
+            '5': [
+                'Summary',
+                'Implication of Findings',
+                'Conclusions',
+                'Recommendations'
+            ]
+        };
+
+        function loadDraft() {
+            const container = document.getElementById('draftContainer');
+            
+            // Get all submissions from localStorage
+            let submissions = [];
+            try {
+                submissions = JSON.parse(localStorage.getItem('submissions') || '[]');
+            } catch (e) {
+                console.error('Error parsing submissions:', e);
+            }
+
+            console.log('All Submissions:', submissions); // Debug
+            
+            // If no submissions, show blank paper
+            if (!submissions || submissions.length === 0) {
+                container.innerHTML = `
+                    <div class="draft-content">
+                        <p style="color: #ccc; text-align: center; padding: 60px 20px;">Blank paper - Awaiting submissions</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Organize submissions by chapter and part
+            const submittedParts = {};
+            let allReferences = [];
+            
+            submissions.forEach(submission => {
+                // Collect references
+                if (submission.references) {
+                    try {
+                        const refs = JSON.parse(submission.references);
+                        allReferences = allReferences.concat(refs);
+                    } catch (e) {}
+                }
+                
+                // Organize content by chapter and part
+                if (submission.items && Array.isArray(submission.items)) {
+                    submission.items.forEach(item => {
+                        const key = `${item.chapter}_${item.part}`;
+                        submittedParts[key] = {
+                            chapter: String(item.chapter),
+                            part: item.part,
+                            content: item.content || ''
+                        };
+                    });
+                }
+            });
+
+            console.log('Submitted Parts:', submittedParts); // Debug
+
+            let html = '<div class="draft-content">';
+
+            // Display all submitted parts in order by chapter
+            ['1', '2', '3', '4', '5'].forEach(chapterNum => {
+                const partsInChapter = chapterStructure[chapterNum];
+                
+                partsInChapter.forEach(partName => {
+                    const key = `${chapterNum}_${partName}`;
+                    const partData = submittedParts[key];
+                    
+                    // Only display if there's actual content
+                    if (partData && partData.content && partData.content.trim()) {
+                        html += `<h3 class="part-heading">${partName}</h3>`;
+                        html += `<div class="part-content-area">${partData.content}</div>`;
+                    }
+                });
+            });
+
+            // Add References section only if there are references
+            if (allReferences && allReferences.length > 0) {
+                html += `<h3 class="part-heading">References</h3>`;
+                allReferences.forEach((ref, index) => {
+                    html += `<p class="reference-line">${index + 1}. ${ref}</p>`;
+                });
+            }
+
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        function goBack() {
+            const userRole = localStorage.getItem('userRole');
+            if (userRole === 'student-leader') {
+                window.location.href = 'research-paper-editor-leader.html';
+            } else {
+                window.location.href = 'research-paper-editor.html';
+            }
+        }
+
+        function continueToDashboard() {
+            const userRole = localStorage.getItem('userRole');
+            if (userRole === 'student-leader') {
+                window.location.href = 'Student-leader.html';
+            } else {
+                window.location.href = 'Student_dashboard.html';
+            }
+        }
+
+        // Load draft when page loads
+        document.addEventListener('DOMContentLoaded', loadDraft);
+    </script>
+</body>
+</html>

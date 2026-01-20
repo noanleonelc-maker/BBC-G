@@ -1,0 +1,32 @@
+{
+  "name": "bbc-and-g-server",
+  "version": "1.0.0",
+  "description": "BBC&G - Backend server for Research Project - provides secure API endpoints for research paper search using Anthropic API",
+  "main": "index.js",
+  "author": "Your Name",
+  "license": "MIT",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "research",
+    "academic",
+    "papers",
+    "api",
+    "anthropic"
+  ],
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "dotenv": "^16.0.3",
+    "node-fetch": "^3.4.1"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.22"
+  }
+}
